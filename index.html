@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Velvet Spin Arcade</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar" aria-label="Панель казино">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">VS</span>
+          <div>
+            <h1>Velvet Spin</h1>
+            <p>Демо-аркада казино</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <nav class="nav-tabs" aria-label="Разделы сайта">
+            <button type="button" class="nav-link active" data-section="lobby">Лобби</button>
+            <button type="button" class="nav-link" data-section="slots">Слоты</button>
+            <button type="button" class="nav-link" data-section="roulette">Рулетка</button>
+            <button type="button" class="nav-link" data-section="cards">Карты</button>
+            <button type="button" class="nav-link" data-section="plinko">Plinko</button>
+            <button type="button" class="nav-link" data-section="wallet">Баланс</button>
+            <button type="button" class="nav-link" data-section="events">Лента</button>
+          </nav>
+          <section class="wallet" aria-label="Игровой баланс">
+            <span>Кредиты</span>
+            <strong id="credits">2 500</strong>
+          </section>
+          <button type="button" class="auth-button" id="auth-open">Войти</button>
+        </div>
+      </header>
+
+      <div class="auth-modal" id="auth-modal" aria-hidden="true">
+        <form class="auth-box" id="auth-form">
+          <button type="button" class="auth-close" id="auth-close" aria-label="Закрыть">×</button>
+          <span class="label">Аккаунт</span>
+          <h2 id="auth-title">Регистрация</h2>
+          <label>
+            Логин
+            <input type="text" id="auth-username" minlength="3" maxlength="24" autocomplete="username" required>
+          </label>
+          <label>
+            Пароль
+            <input type="password" id="auth-password" minlength="4" autocomplete="current-password" required>
+          </label>
+          <p id="auth-message">Создай аккаунт, чтобы баланс сохранялся в базе данных.</p>
+          <div class="auth-actions">
+            <button type="submit" class="primary" id="auth-submit">Зарегистрироваться</button>
+            <button type="button" class="ghost" id="auth-toggle">У меня есть аккаунт</button>
+          </div>
+        </form>
+      </div>
+
+      <section class="hero" id="lobby">
+        <div class="hero-art" aria-hidden="true">
+          <div class="roulette">
+            <span>0</span>
+            <span>32</span>
+            <span>15</span>
+            <span>19</span>
+            <span>4</span>
+            <span>21</span>
+            <span>2</span>
+            <span>25</span>
+          </div>
+          <div class="chip chip-a">100</div>
+          <div class="chip chip-b">50</div>
+          <div class="card card-a">A♠</div>
+          <div class="card card-b">K♦</div>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">игровые кредиты · без реальных ставок</p>
+          <h2>Казино-игры в стильном демо-зале</h2>
+          <p>Крути слот, запускай рулетку и собирай быстрые карточные комбинации. Все работает прямо на странице.</p>
+          <div class="hero-actions">
+            <button class="primary" type="button" data-jump="slots">Играть</button>
+            <button class="ghost" type="button" data-jump="roulette">Рулетка</button>
+            <button class="ghost" type="button" data-jump="cards">Карты</button>
+            <button class="primary" type="button" data-jump="plinko">Plinko</button>
+            <button class="ghost" type="button" id="reset">Сбросить</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="wallet-section" id="wallet" aria-label="Пополнение баланса">
+        <div>
+          <span class="label">Баланс</span>
+          <h3>Пополнение демо-кредитов</h3>
+          <p>Добавляй кредиты одной кнопкой и продолжай тестировать игры.</p>
+        </div>
+        <div class="deposit-actions">
+          <button type="button" class="ghost deposit-btn" data-deposit="500">+500</button>
+          <button type="button" class="ghost deposit-btn" data-deposit="1000">+1 000</button>
+          <button type="button" class="primary deposit-btn" data-deposit="2500">+2 500</button>
+        </div>
+      </section>
+
+      <section class="section-head" id="games">
+        <span class="label">Раздел игр</span>
+        <h2>Игровой зал</h2>
+      </section>
+
+      <nav class="game-tabs" aria-label="Вкладки игр">
+        <button type="button" class="game-tab active" data-game-tab="slots">Слоты</button>
+        <button type="button" class="game-tab" data-game-tab="roulette">Рулетка</button>
+        <button type="button" class="game-tab" data-game-tab="cards">Карты</button>
+        <button type="button" class="game-tab" data-game-tab="plinko">Plinko</button>
+      </nav>
+
+      <div class="casino-floor" aria-label="Игры казино">
+        <section class="game-section slot-section active" id="slots" data-game-panel="slots">
+          <div class="section-title">
+            <div>
+              <span class="label">Раздел слотов</span>
+              <h2>Слоты</h2>
+              <p>Выбери автомат: классика, фрукты, неон или джекпот-режим.</p>
+            </div>
+            <span class="status" id="slot-status">Готово к Spin</span>
+          </div>
+
+          <div class="slot-stage">
+            <article class="slot-card featured-slot active" data-slot="lucky" data-bet="100" data-multiplier="10" data-symbols="7,◆,★,♣,♥,BAR,🍒,🍋,BONUS">
+              <div class="slot-card-head">
+                <div>
+                  <span class="label">Главный автомат</span>
+                  <h3>Hot Seven Bonus</h3>
+                </div>
+                <span class="mini-badge">100</span>
+              </div>
+              <div class="slot-machine mega-slot" aria-label="Hot Seven Bonus">
+                <div class="reel">7</div>
+                <div class="reel">◆</div>
+                <div class="reel">★</div>
+                <div class="reel">🍒</div>
+                <div class="reel">🎁</div>
+                <div class="reel">🍋</div>
+                <div class="reel">7</div>
+                <div class="reel">BAR</div>
+                <div class="reel">♥</div>
+                <div class="reel">♣</div>
+                <div class="reel">★</div>
+                <div class="reel">🍒</div>
+                <div class="reel">◆</div>
+                <div class="reel">7</div>
+                <div class="reel">🍋</div>
+              </div>
+              <div class="slot-meta">
+                <span>3+ одинаковых: выплата</span>
+                <span>3 BONUS: бонуска</span>
+              </div>
+              <button type="button" class="play-btn wide main-spin" data-spin-slot="lucky">Spin · 100</button>
+            </article>
+
+            <aside class="slot-side">
+              <button type="button" class="slot-mode active" data-slot-mode="classic">Hot Seven</button>
+              <button type="button" class="slot-mode" data-slot-mode="fruit">Fruit Fever</button>
+              <button type="button" class="slot-mode" data-slot-mode="neon">Neon Vault</button>
+              <button type="button" class="slot-mode" data-slot-mode="royal">Royal Bonus</button>
+              <div class="bonus-meter">
+                <span>Бонус</span>
+                <strong id="bonus-meter">0 / 3</strong>
+              </div>
+            </aside>
+          </div>
+
+          <div class="bonus-modal" id="bonus-modal" aria-hidden="true">
+            <div class="bonus-box">
+              <span class="label">Bonus game</span>
+              <h3>Выбери золотой сундук</h3>
+              <div class="bonus-picks">
+                <button type="button" data-bonus-pick>?</button>
+                <button type="button" data-bonus-pick>?</button>
+                <button type="button" data-bonus-pick>?</button>
+              </div>
+              <p id="bonus-result">3 BONUS открыли бонусную игру.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="game-section roulette-section" id="roulette" data-game-panel="roulette">
+          <div class="section-title">
+            <div>
+              <span class="label">Раздел рулетки</span>
+              <h3>Rouge Wheel</h3>
+              <p>Ставь на красное, черное или zero. Zero рискованнее, зато множитель выше.</p>
+            </div>
+            <span class="status" id="roulette-status">Выбери цвет</span>
+          </div>
+          <div class="table-layout">
+            <div class="wheel-wrap large-wheel">
+              <div class="wheel-pointer" aria-hidden="true"></div>
+              <div class="mini-wheel" id="wheel">
+                <span>0</span>
+              </div>
+            </div>
+            <div class="game-side">
+              <div class="bet-board">
+                <button type="button" class="choice active red-choice" data-color="red">Красное <strong>x2</strong></button>
+                <button type="button" class="choice black-choice" data-color="black">Черное <strong>x2</strong></button>
+                <button type="button" class="choice green-choice" data-color="green">Zero <strong>x8</strong></button>
+              </div>
+              <button type="button" class="play-btn wide" id="spin-wheel">Запуск · 100</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="game-section cards-section" id="cards" data-game-panel="cards">
+          <div class="section-title">
+            <div>
+              <span class="label">Раздел карт</span>
+              <h3>High Card</h3>
+              <p>Тяни карту против дома. Победа платит x2, ничья возвращает ставку.</p>
+            </div>
+            <span class="status" id="cards-status">Ставка 75</span>
+          </div>
+          <div class="table">
+            <div class="playing-card">
+              <span>Вы</span>
+              <strong id="player-card">Q♣</strong>
+            </div>
+            <div class="versus">vs</div>
+            <div class="playing-card dealer">
+              <span>Дом</span>
+              <strong id="dealer-card">9♥</strong>
+            </div>
+          </div>
+          <div class="card-controls">
+            <div class="card-rules">
+              <span>Ваша карта выше: +150</span>
+              <span>Ничья: возврат 75</span>
+            </div>
+            <button type="button" class="play-btn wide" id="draw-card">Взять карту · 75</button>
+          </div>
+        </section>
+
+        <section class="game-section plinko-panel" id="plinko" data-game-panel="plinko">
+          <div class="section-title">
+            <div>
+              <span class="label">Раздел Plinko</span>
+              <h3>Gold Drop</h3>
+              <p>Регулируй ставку и запускай шарик. Края дают x3, центр мягче, но чаще.</p>
+            </div>
+            <span class="status" id="plinko-status">Ставка 100</span>
+          </div>
+          <div class="plinko-board" id="plinko-board" aria-label="Доска Plinko">
+            <canvas class="plinko-canvas" id="plinko-canvas"></canvas>
+            <div class="peg row-1 col-1"></div>
+            <div class="peg row-2 col-1"></div>
+            <div class="peg row-2 col-2"></div>
+            <div class="peg row-3 col-1"></div>
+            <div class="peg row-3 col-2"></div>
+            <div class="peg row-3 col-3"></div>
+            <div class="peg row-4 col-1"></div>
+            <div class="peg row-4 col-2"></div>
+            <div class="peg row-4 col-3"></div>
+            <div class="peg row-4 col-4"></div>
+            <div class="peg row-5 col-1"></div>
+            <div class="peg row-5 col-2"></div>
+            <div class="peg row-5 col-3"></div>
+            <div class="peg row-5 col-4"></div>
+            <div class="peg row-5 col-5"></div>
+            <div class="multiplier-row">
+              <span>3x</span>
+              <span>1.5x</span>
+              <span>0.5x</span>
+              <span>1.5x</span>
+              <span>3x</span>
+            </div>
+          </div>
+          <div class="controls">
+            <button type="button" class="icon-btn" data-plinko-bet="-50" aria-label="Уменьшить ставку Plinko">−</button>
+            <output id="plinko-bet">100</output>
+            <button type="button" class="icon-btn" data-plinko-bet="50" aria-label="Увеличить ставку Plinko">+</button>
+            <button type="button" class="play-btn" id="drop-plinko">Drop</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="live-strip" id="events" aria-label="Последние события">
+        <h3>Лента зала</h3>
+        <div id="feed" class="feed">
+          <span>Добро пожаловать в демо-зал.</span>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
